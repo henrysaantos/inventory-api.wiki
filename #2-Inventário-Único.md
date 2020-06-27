@@ -38,7 +38,8 @@ public final class TestSingleInventory extends SingleInventory /* extenda a clas
         // Este método é chamado toda vez que o jogador abre o inventário (caso o modo de cacheamento estiver desabilitado)
  
         // Método para setar um item em um slot do inventário:
-        Material material = viewer.getPlayer().hasPermission("*") ? Material.DIAMOND_BLOCK : Material.COAL_BLOCK;
+        Material material = viewer.getProperty("material"); // Método para receber uma propriedade customizada, utilizado para transitar informações e não 
+                                                            // ter que solicita-las novamente
         editor.setItem(
                 0, // Slot do inventário onde será definido o item
                 new InventoryItem(new ItemStack(material)) // Cria a instância do InventoryItem
