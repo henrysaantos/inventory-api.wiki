@@ -18,6 +18,22 @@ public final class TestSingleInventory extends SingleInventory /* extenda a clas
     }
 
     @Override
+    protected void onCreate(IViewer viewer) {
+        // Método chamado antes da criação do inventário para definir alguns valores
+        
+        /*
+         * ESTE MÉTODO NÃO É OBRIGATÓRIO, APENAS SOBREESCREVA ELE CASO QUEIRA ALTERAR PROPRIEDADES PADRÕES
+         */
+
+        viewer.setInventoryTitle("§8Inventário de " + viewer.getName()); // Utilize para definir um nome para o inventário exlusivamente para este jogador
+        
+        viewer.setInventoryLine(InventoryLine.FIVE); // Utilize para definir o tamanho do inventário exlusivamente para este jogador
+        
+        viewer.setBackInventory("test.pagedinventory"); // Utilize para definir um inventário de volta para o jogador.
+                                                        // Apenas use este método quando definir o item DefaultItem.BACK ao inventário
+    }
+
+    @Override
     protected void onOpen(SingleViewer viewer, InventoryEditor editor) {
         // Este método é chamado toda vez que o jogador abre o inventário (caso o modo de cacheamento estiver desabilitado)
  
@@ -39,7 +55,12 @@ public final class TestSingleInventory extends SingleInventory /* extenda a clas
                         )
         );
 
-        editor.setItem(49, DefaultItem.CLOSE.getInventoryItem()); // A enum 'DefaultItem' possui vários itens padrões que podem ser usados nos inventários
+        if (viewer.hasBackInventory()) { // Verifica se há um inventário para voltar
+            editor.setItem(49, DefaultItem.BACK.getInventoryItem()); // Define o item para quando o jogador clicar, ser redirecionado para o inventário de 
+                                                                     // volta
+        } else {
+            editor.setItem(49, DefaultItem.CLOSE.getInventoryItem()); // Define o item para fechar o inventário, pois não há um inventário de volta
+        }
     }
 
     @Override
