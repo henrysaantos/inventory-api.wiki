@@ -1,0 +1,7 @@
+Esta api é composta por 3 tipos de inventários, **Simples (SimpleInventory)**, **Paginado (PagedInventory)** e **Global (GlobalInventory)**, logo abaixo estão descritos cada caso de uso para cada um deles.
+### Simples
+É utilizado em casos onde é necessário abrir um inventário para vários jogadores, mas os itens exibem informações únicas para cada jogador. Como exemplo, um inventário onde são exibidas as informações de saúde do jogador, moedas totais e datas de primeira entrada no servidor, pois cada jogador tem informações únicas e não devem ser compartilhadas.
+### Paginado
+É utilizado para exibir muitos itens ao mesmo tempo, mas que não podem ser colocados em um único lugar. Ele segue a mesma lógica do inventário simples, onde cada informação é unicamente para cada jogador e não são compartilhadas. Como exemplo, um inventário onde é necessário exibir as denúncias do servidor, onde podem existir mais de 100 denúncias diferentes, mas que não conseguem ser exibidar em um único espaço.
+### Global
+É utilizado para exibir itens iguais para todos os jogadores que abrirem o inventário. Como exemplo, um inventário onde exibe os membros da equipe, onde não é necessário a mudança de informações para cada jogador.
