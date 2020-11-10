@@ -1,1 +1,1 @@
-[Acesse a página de **Modo de Uso** primeiramente clicando aqui!](https://github.com/HenryFabio/inventory-api/wiki/Modo-de-Uso)
+Aqui você pode ver como implementar a api em seus plugins!
